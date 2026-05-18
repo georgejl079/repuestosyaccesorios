@@ -10,57 +10,59 @@
     
     <style>
         :root {
-            --tech-black: #0b0c0e;      /* Negro Chasis */
-            --carbon-dark: #141619;     /* Gris Fibra de Carbono */
-            --steel-gray: #22252a;      /* Gris Acero Anodizado */
-            --caliper-gold: #bfa17a;    /* Oro Caliper / Alta Temperatura */
-            --text-pure: #ffffff;
-            --text-body: #2c3035;
-            --text-muted: #78828c;
-            --border-tech: #1e2126;
-            --border-light: #e2e6ea;
-            --bg-light: #f6f8fa;        
+            /* PALETA ULTRA-PROFESIONAL: AZUL INGENIERÍA & PLATINO */
+            --luxury-white: #ffffff;
+            --premium-bg: #f8f9fa;         
+            --studio-gray: #f1f3f5;        
+            --carbon-ink: #0a0f18;         
+            --engineering-blue: #0052cc;   
+            --blue-light: rgba(0, 82, 204, 0.06);
+            --text-body: #333c48;          
+            --text-muted: #6c7a89;         
+            --border-refined: #e2e8f0;     
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Inter', sans-serif; color: var(--text-body); background-color: #ffffff; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-body); background-color: var(--luxury-white); -webkit-font-smoothing: antialiased; }
 
         .tech-font, .logo, .sku-indicator, .spec-label, .btn-action-core, .metric, .filter-cell, .drawer-heading {
             font-family: 'Chakra Petch', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
-        /* HEADER ESTRUCTURAL */
+        /* NAV CORPORATIVO PREMIUM */
         nav { 
-            background: var(--tech-black); padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; 
-            position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--steel-gray); gap: 20px;
+            background: var(--luxury-white); padding: 20px 6%; display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-refined); gap: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
         }
-        .logo { font-size: 1.2rem; color: var(--text-pure); font-weight: 700; cursor: pointer; letter-spacing: 3px; display: flex; align-items: center; gap: 8px; }
-        .logo span { color: var(--caliper-gold); }
+        .logo { font-size: 1.1rem; color: var(--carbon-ink); font-weight: 700; cursor: pointer; letter-spacing: 4px; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--engineering-blue); }
         
         .nav-links { display: flex; gap: 40px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: color 0.2s; position: relative; padding: 5px 0; }
-        .nav-links a:hover, .nav-links a.active { color: var(--text-pure); }
-        .nav-links a.active::after { content: ''; position: absolute; bottom: -18px; left: 0; width: 100%; height: 2px; background: var(--caliper-gold); }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: color 0.2s; position: relative; padding: 5px 0; }
+        .nav-links a:hover, .nav-links a.active { color: var(--carbon-ink); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -24px; left: 0; width: 100%; height: 2px; background: var(--engineering-blue); }
         
-        .search-wrapper-top { flex: 1; max-width: 320px; position: relative; }
-        .search-wrapper-top input { width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--steel-gray); background: var(--carbon-dark); color: var(--text-pure); font-size: 0.8rem; font-family: 'Inter', sans-serif; transition: all 0.3s; }
-        .search-wrapper-top input:focus { border-color: var(--caliper-gold); background: var(--tech-black); }
-        .search-wrapper-top i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+        /* BUSCADOR ESTILO ESTUDIO */
+        .search-wrapper-top { flex: 1; max-width: 340px; position: relative; }
+        .search-wrapper-top input { width: 100%; padding: 11px 12px 11px 40px; border: 1px solid var(--border-refined); background: var(--premium-bg); color: var(--carbon-ink); font-size: 0.8rem; font-family: 'Inter', sans-serif; transition: all 0.3s; border-radius: 4px; }
+        .search-wrapper-top input:focus { border-color: var(--engineering-blue); background: var(--luxury-white); box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.08); }
+        .search-wrapper-top i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
 
-        .cart-trigger { position: relative; cursor: pointer; color: var(--text-pure); font-size: 1.1rem; background: var(--steel-gray); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-        .cart-trigger:hover { background: var(--caliper-gold); color: var(--tech-black); }
-        .cart-badge-count { position: absolute; top: -4px; right: -4px; background: var(--caliper-gold); color: var(--tech-black); font-size: 0.65rem; font-weight: 700; padding: 1px 5px; font-family: 'Chakra Petch'; }
+        .cart-trigger { position: relative; cursor: pointer; color: var(--carbon-ink); font-size: 1rem; background: var(--premium-bg); width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 4px; border: 1px solid var(--border-refined); }
+        .cart-trigger:hover { background: var(--carbon-ink); color: var(--luxury-white); border-color: var(--carbon-ink); }
+        .cart-badge-count { position: absolute; top: -5px; right: -5px; background: var(--engineering-blue); color: var(--luxury-white); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; font-family: 'Chakra Petch'; border-radius: 10px; }
 
-        .hamburger { display: none; color: var(--text-pure); font-size: 1.2rem; cursor: pointer; }
+        .hamburger { display: none; color: var(--carbon-ink); font-size: 1.2rem; cursor: pointer; }
 
-        /* BARRA DE BÚSQUEDA MÓVIL */
+        /* BARRA DE BÚSQUEDA MÓVIL CLARA */
         .mobile-search-strip {
             display: none;
-            background: var(--carbon-dark);
-            padding: 10px 5%;
-            border-bottom: 1px solid var(--steel-gray);
+            background: var(--premium-bg);
+            padding: 12px 5%;
+            border-bottom: 1px solid var(--border-refined);
             position: relative;
         }
         .mobile-search-strip i {
@@ -74,72 +76,91 @@
         .mobile-search-strip input {
             width: 100%;
             padding: 12px 15px 12px 42px;
-            background: var(--tech-black);
-            border: 1px solid var(--steel-gray);
-            color: var(--text-pure);
+            background: var(--luxury-white);
+            border: 1px solid var(--border-refined);
+            color: var(--carbon-ink);
             font-size: 0.85rem;
-            font-family: 'Inter', sans-serif;
+            border-radius: 4px;
         }
-        .mobile-search-strip input:focus { border-color: var(--caliper-gold); }
 
-        /* TAB BAR MÓVIL (BARRA DE COTIZACIÓN INFERIOR) */
-        .mobile-engineering-tabs { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--tech-black); border-top: 2px solid var(--steel-gray); display: none; justify-content: space-around; align-items: center; z-index: 1010; }
-        .tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 0.6rem; font-weight: 500; cursor: pointer; width: 100%; height: 100%; gap: 4px; letter-spacing: 0.5px; }
-        .tab-node.active { color: var(--caliper-gold); background: rgba(255,255,255,0.02); }
-        .tab-node i { font-size: 1rem; }
+        /* TAB BAR MÓVIL SUTIL */
+        .mobile-engineering-tabs { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: var(--luxury-white); border-top: 1px solid var(--border-refined); display: none; justify-content: space-around; align-items: center; z-index: 1010; box-shadow: 0 -4px 20px rgba(0,0,0,0.02); }
+        .tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 0.65rem; font-weight: 600; cursor: pointer; width: 100%; height: 100%; gap: 4px; letter-spacing: 0.5px; }
+        .tab-node.active { color: var(--engineering-blue); background: var(--premium-bg); }
+        .tab-node i { font-size: 1.1rem; }
 
-        /* HERO DE ALTO IMPACTO */
+        /* HERO CLEAN & CORPORATE */
         .hero-banner { 
-            height: 30vh; background: linear-gradient(90deg, rgba(11,12,14,0.9) 30%, rgba(11,12,14,0.3) 100%), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1400') center/cover;
-            display: flex; align-items: center; padding: 0 8%; color: var(--text-pure); border-bottom: 4px solid var(--caliper-gold);
+            height: 25vh; background: linear-gradient(90deg, rgba(255,255,255,1) 40%, rgba(255,255,255,0.7) 100%), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1400') center/cover;
+            display: flex; align-items: center; padding: 0 8%; color: var(--carbon-ink); border-bottom: 1px solid var(--border-refined);
         }
-        .hero-banner.performance-bg { background: linear-gradient(90deg, rgba(11,12,14,0.9) 30%, rgba(11,12,14,0.3) 100%), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1400') center/cover; }
-        .hero-meta h1 { font-family: 'Chakra Petch', sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; line-height: 1.2; }
-        .hero-meta p { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; font-weight: 300; max-width: 500px; }
+        .hero-banner.performance-bg { background: linear-gradient(90deg, rgba(255,255,255,1) 40%, rgba(255,255,255,0.7) 100%), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1400') center/cover; }
+        .hero-meta h1 { font-family: 'Chakra Petch', sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; color: var(--carbon-ink); }
+        .hero-meta p { font-size: 0.85rem; color: var(--text-body); margin-top: 8px; font-weight: 400; max-width: 550px; }
 
         /* SECCIONES DE CONTENIDO */
-        .view-segment { display: none; }
+        .view-segment { display: none; background: var(--premium-bg); min-height: 80vh; }
         .view-segment.active { display: block; }
         
-        .grid-header { padding: 40px 8% 15px; display: flex; align-items: flex-end; justify-content: space-between; }
-        .grid-title-block { border-left: 3px solid var(--caliper-gold); padding-left: 15px; }
-        .grid-title-block span { font-size: 0.65rem; color: var(--caliper-gold); display: block; margin-bottom: 2px; font-weight: 600; }
-        .grid-title-block h2 { font-size: 1.1rem; font-weight: 600; color: var(--tech-black); letter-spacing: 0.5px; }
+        .grid-header { padding: 45px 8% 15px; display: flex; align-items: flex-end; justify-content: space-between; background: var(--premium-bg); }
+        .grid-title-block { border-left: 3px solid var(--engineering-blue); padding-left: 15px; }
+        .grid-title-block span { font-size: 0.65rem; color: var(--engineering-blue); display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .grid-title-block h2 { font-size: 1.2rem; font-weight: 700; color: var(--carbon-ink); letter-spacing: -0.3px; }
 
-        /* ARQUITECTURA DE TARJETAS INDUSTRIALES */
-        .industrial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 15px 8% 50px; }
-        .automotive-card { background: #ffffff; border: 1px solid var(--border-light); display: flex; flex-direction: column; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); height: 100%; }
-        .automotive-card:hover { border-color: var(--tech-black); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        /* ARQUITECTURA DE TARJETAS PREMIUM REFORZADA */
+        .industrial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 15px 8% 60px; background: var(--premium-bg); }
+        .automotive-card { background: var(--luxury-white); border: 1px solid var(--border-refined); display: flex; flex-direction: column; position: relative; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); height: 100%; border-radius: 6px; overflow: hidden; }
+        .automotive-card:hover { border-color: rgba(0, 82, 204, 0.25); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.02); }
         
-        .card-media-zone { background: var(--carbon-dark); aspect-ratio: 16/11; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; border-bottom: 3px solid var(--steel-gray); }
-        .card-media-zone img { max-width: 85%; max-height: 85%; object-fit: contain; transition: transform 0.4s ease; }
+        /* ZONA MULTIMEDIA EN BLANCO RADIANTE CON TRATAMIENTO DE FONDOS */
+        .card-media-zone { background: #fdfdfd; aspect-ratio: 16/12; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; overflow: hidden; border-bottom: 1px solid var(--studio-gray); }
+        .card-media-zone img { max-width: 85%; max-height: 85%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; }
         .automotive-card:hover .card-media-zone img { transform: scale(1.05); }
         
-        .sku-indicator { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.7); padding: 3px 8px; font-size: 0.55rem; border: 1px solid var(--steel-gray); }
-        .spec-tier-badge { position: absolute; top: 12px; right: 12px; background: var(--caliper-gold); color: var(--tech-black); font-size: 0.55rem; font-weight: 700; padding: 3px 8px; }
+        .spec-tier-badge { position: absolute; bottom: 12px; right: 12px; background: var(--blue-light); color: var(--engineering-blue); font-size: 0.6rem; font-weight: 700; padding: 4px 8px; border-radius: 3px; border: 1px solid rgba(0, 82, 204, 0.15); z-index: 2; }
 
-        .card-body-zone { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; }
-        .card-manufacturer { font-size: 0.68rem; font-weight: 700; color: var(--caliper-gold); margin-bottom: 6px; }
-        .card-body-zone h4 { font-size: 0.92rem; font-weight: 600; color: var(--tech-black); line-height: 1.4; margin-bottom: 12px; height: 42px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; cursor: pointer; }
-        .card-body-zone h4:hover { color: var(--caliper-gold); }
+        /* NUEVO BLOQUE CONTENEDOR CONTRA COLISIONES */
+        .card-body-zone { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: var(--luxury-white); }
         
-        .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-top: 10px; border-top: 1px dashed var(--border-light); }
-        .price-tag { font-size: 1.05rem; font-weight: 700; color: var(--tech-black); font-family: 'Chakra Petch', sans-serif; }
-        .availability-status { font-size: 0.6rem; font-weight: 600; padding: 2px 6px; background: #e8f5e9; color: #2e7d32; }
-        .availability-status.status-low { background: #fff3e0; color: #e65100; }
-        .availability-status.status-none { background: #eceff1; color: #455a64; }
+        /* Línea superior controlada para Marca y Código OEM */
+        .card-header-block { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; width: 100%; gap: 10px; }
+        .card-manufacturer { font-size: 0.68rem; font-weight: 700; color: var(--engineering-blue); letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sku-indicator { background: var(--premium-bg); color: var(--text-body); padding: 3px 6px; font-size: 0.58rem; font-weight: 600; border: 1px solid var(--border-refined); border-radius: 3px; white-space: nowrap; }
 
-        .btn-action-core { width: 100%; background: var(--tech-black); color: var(--text-pure); padding: 12px; border: none; font-size: 0.68rem; font-weight: 600; cursor: pointer; transition: background 0.2s; text-align: center; }
-        .btn-action-core:hover { background: var(--caliper-gold); color: var(--tech-black); }
-        .btn-action-core.disabled-state { background: #e9ecef !important; color: #adb5bd !important; cursor: not-allowed !important; }
+        /* Título del producto blindado con altura fija y elipsis */
+        .card-body-zone h4 { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: var(--carbon-ink); 
+            line-height: 1.4; 
+            margin-bottom: 14px; 
+            height: 40px; /* Evita colisión si el título tiene 1 o 3 líneas */
+            overflow: hidden; 
+            display: -webkit-box; 
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical; 
+            cursor: pointer; 
+            transition: color 0.2s; 
+        }
+        .card-body-zone h4:hover { color: var(--engineering-blue); }
+        
+        .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border-refined); }
+        .price-tag { font-size: 1.05rem; font-weight: 700; color: var(--carbon-ink); font-family: 'Chakra Petch', sans-serif; }
+        .availability-status { font-size: 0.6rem; font-weight: 700; padding: 3px 8px; background: #e6f7ff; color: #0052cc; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 3px; }
+        .availability-status.status-low { background: #fff7e6; color: #d46b08; }
+        .availability-status.status-none { background: #f5f5f5; color: #595959; }
 
-        /* PANEL DE TELEMETRÍA (Filtros superiores en PC) */
+        .btn-action-core { width: 100%; background: var(--carbon-ink); color: var(--luxury-white); padding: 13px; border: none; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; border-radius: 4px; letter-spacing: 2px; }
+        .btn-action-core:hover { background: var(--engineering-blue); color: var(--luxury-white); }
+        .btn-action-core.disabled-state { background: #f1f3f5 !important; color: #dee2e6 !important; cursor: not-allowed !important; border: none !important; }
+
+        /* PANEL DE FILTROS LAB */
         .telemetry-panel { 
-            background: var(--carbon-dark); 
-            padding: 16px 8%; 
+            background: var(--luxury-white); 
+            padding: 20px 8%; 
             display: flex; 
-            gap: 12px; 
-            border-bottom: 1px solid var(--steel-gray); 
+            gap: 10px; 
+            border-bottom: 1px solid var(--border-refined); 
             overflow-x: auto; 
             scrollbar-width: none; 
             -webkit-overflow-scrolling: touch; 
@@ -147,82 +168,84 @@
         .telemetry-panel::-webkit-scrollbar { display: none; }
         
         .filter-cell { 
-            background: var(--tech-black); 
-            border: 1px solid var(--steel-gray); 
-            padding: 12px 20px; 
-            color: var(--text-muted); 
+            background: var(--premium-bg); 
+            border: 1px solid var(--border-refined); 
+            padding: 12px 22px; 
+            color: var(--text-body); 
             cursor: pointer; 
-            font-size: 0.68rem; 
-            font-weight: 500; 
+            font-size: 0.7rem; 
+            font-weight: 600; 
             white-space: nowrap; 
             transition: all 0.2s; 
             display: flex; 
             align-items: center; 
             gap: 10px; 
             flex-shrink: 0;
+            border-radius: 4px;
         }
-        .filter-cell i { font-size: 0.8rem; }
-        .filter-cell:hover, .filter-cell.active-cell { border-color: var(--caliper-gold); color: var(--text-pure); background: rgba(255,255,255,0.02); }
-        .filter-cell.active-cell i { color: var(--caliper-gold); }
+        .filter-cell i { font-size: 0.8rem; color: var(--text-muted); }
+        .filter-cell:hover, .filter-cell.active-cell { border-color: var(--carbon-ink); color: var(--carbon-ink); background: var(--luxury-white); }
+        .filter-cell.active-cell { background: var(--engineering-blue) !important; color: var(--luxury-white) !important; border-color: var(--engineering-blue); }
+        .filter-cell.active-cell i { color: var(--luxury-white); }
 
-        .catalog-results-header { padding: 25px 8% 5px; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .catalog-results-header { padding: 30px 8% 5px; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; background: var(--premium-bg); font-weight: 600; }
 
-        /* SECCIONES INTERNAS DRAWER */
-        .drawer-heading { font-size: 0.65rem; color: var(--caliper-gold); margin: 15px 0 8px 0; display: block; font-weight: 600; }
+        /* SUBTÍTULOS DRAWER */
+        .drawer-heading { font-size: 0.65rem; color: var(--engineering-blue); margin: 20px 0 10px 0; display: block; font-weight: 700; letter-spacing: 2px; }
 
-        /* DETALLE DE COMPONENTE AVANZADO */
-        .workspace-detail { display: flex; padding: 40px 8%; gap: 50px; background: #ffffff; }
-        .blueprint-left { width: 45%; background: var(--bg-light); border: 1px solid var(--border-light); padding: 40px; display: flex; align-items: center; justify-content: center; position: relative; }
+        /* ESPACIO DETALLE COMPONENTE AVANZADO */
+        .workspace-detail { display: flex; padding: 60px 8%; gap: 60px; background: var(--luxury-white); }
+        .blueprint-left { width: 45%; background: var(--premium-bg); border: 1px solid var(--border-refined); padding: 40px; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 6px; }
         .blueprint-left img { max-width: 95%; max-height: 380px; object-fit: contain; }
         
         .specs-right { width: 55%; }
-        .specs-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border-light); padding-bottom: 15px; }
-        .part-origin { font-size: 0.75rem; color: var(--text-muted); }
-        .brand-seal { background: var(--tech-black); color: var(--text-pure); padding: 4px 12px; font-size: 0.7; font-weight: 600; }
+        .specs-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-refined); padding-bottom: 15px; }
+        .part-origin { font-size: 0.75rem; color: var(--text-muted); font-family: 'Chakra Petch'; font-weight: 600; }
+        .brand-seal { background: var(--premium-bg); color: var(--carbon-ink); border: 1px solid var(--border-refined); padding: 5px 14px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px; }
         
-        .component-title { font-size: 1.5rem; font-weight: 700; color: var(--tech-black); margin-bottom: 15px; line-height: 1.2; }
-        .component-synopsis { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; margin-bottom: 25px; }
+        .component-title { font-size: 1.6rem; font-weight: 700; color: var(--carbon-ink); margin-bottom: 15px; line-height: 1.3; letter-spacing: -0.5px; }
+        .component-synopsis { font-size: 0.92rem; color: var(--text-body); line-height: 1.7; margin-bottom: 30px; }
         
-        .interaction-module { display: flex; gap: 15px; align-items: center; margin-bottom: 30px; background: var(--bg-light); padding: 15px; border: 1px solid var(--border-light); }
-        .quantity-controller { display: flex; align-items: center; background: #ffffff; border: 1px solid var(--border-light); height: 44px; }
-        .qty-node-btn { width: 35px; height: 100%; border: none; background: transparent; cursor: pointer; font-size: 1rem; color: var(--tech-black); }
-        .qty-node-btn:hover { background: var(--bg-light); }
-        .qty-node-display { width: 40px; text-align: center; border: none; font-weight: 600; font-size: 0.9rem; color: var(--tech-black); }
+        .interaction-module { display: flex; gap: 15px; align-items: center; margin-bottom: 35px; background: var(--premium-bg); padding: 16px; border: 1px solid var(--border-refined); border-radius: 4px; }
+        .quantity-controller { display: flex; align-items: center; background: var(--luxury-white); border: 1px solid var(--border-refined); height: 46px; border-radius: 4px; overflow: hidden; }
+        .qty-node-btn { width: 40px; height: 100%; border: none; background: transparent; cursor: pointer; font-size: 1.1rem; color: var(--carbon-ink); transition: background 0.2s; }
+        .qty-node-btn:hover { background: var(--premium-bg); }
+        .qty-node-display { width: 45px; text-align: center; border: none; font-weight: 600; font-size: 0.95rem; color: var(--carbon-ink); }
 
-        .btn-dispatch-wa { background: #000000; color: #ffffff; border: none; padding: 14px 28px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font-weight: 600; transition: background 0.2s; text-decoration: none; width: 100%; }
-        .btn-dispatch-wa:hover { background: var(--caliper-gold); color: var(--tech-black); }
-        .btn-dispatch-wa i { font-size: 1.2rem; color: #25D366; } 
+        .btn-dispatch-wa { background: #111111; color: #ffffff; border: none; padding: 16px 28px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font-weight: 600; transition: all 0.2s; text-decoration: none; width: 100%; border-radius: 4px; letter-spacing: 0.5px; }
+        .btn-dispatch-wa:hover { background: var(--engineering-blue); color: var(--luxury-white); }
+        .btn-dispatch-wa i { font-size: 1.3rem; color: #25D366; } 
 
-        /* SISTEMA DE PANELES DATOS TÉCNICOS */
-        .data-matrix { margin-top: 35px; }
-        .matrix-tabs { display: flex; border-bottom: 2px solid var(--border-light); }
-        .matrix-trigger { background: none; border: none; padding: 12px 25px; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); cursor: pointer; position: relative; }
-        .matrix-trigger.active-trigger { color: var(--tech-black); }
-        .matrix-trigger.active-trigger::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: var(--tech-black); }
+        /* TABS DATOS TÉCNICOS MATRIX */
+        .data-matrix { margin-top: 45px; }
+        .matrix-tabs { display: flex; border-bottom: 1px solid var(--border-refined); }
+        .matrix-trigger { background: none; border: none; padding: 14px 28px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); cursor: pointer; position: relative; text-transform: uppercase; letter-spacing: 1px; }
+        .matrix-trigger.active-trigger { color: var(--carbon-ink); }
+        .matrix-trigger.active-trigger::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--engineering-blue); }
         
         .matrix-pane { padding: 25px 0; display: none; }
         .matrix-pane.active-pane { display: block; }
-        .matrix-pane ul { padding-left: 20px; color: var(--text-body); font-size: 0.85rem; line-height: 1.7; }
-        .matrix-pane ul li { margin-bottom: 10px; }
+        .matrix-pane ul { padding-left: 20px; color: var(--text-body); font-size: 0.88rem; line-height: 1.8; }
+        .matrix-pane ul li { margin-bottom: 12px; }
         
-        .technical-spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        .technical-spec-table tr { border-bottom: 1px solid var(--bg-light); }
-        .technical-spec-table td { padding: 12px; }
-        .spec-label { font-size: 0.65rem; color: var(--tech-black); font-weight: 600; width: 35%; }
+        .technical-spec-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .technical-spec-table tr { border-bottom: 1px solid var(--premium-bg); }
+        .technical-spec-table td { padding: 14px 12px; }
+        .spec-label { font-size: 0.68rem; color: var(--carbon-ink); font-weight: 700; width: 35%; letter-spacing: 1px; }
         .spec-value { color: var(--text-body); }
 
-        /* PANEL DE COTIZACIÓN LATERAL */
-        .telemetry-cart-panel { position: fixed; top: 0; right: -100%; width: 100%; max-width: 380px; height: 100vh; background: #ffffff; z-index: 4000; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 30px; display: flex; flex-direction: column; border-left: 2px solid var(--tech-black); }
+        /* PANEL COTIZACIÓN */
+        .telemetry-cart-panel { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh; background: var(--luxury-white); z-index: 4000; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); padding: 35px; display: flex; flex-direction: column; border-left: 1px solid var(--border-refined); box-shadow: -10px 0 40px rgba(0,0,0,0.02); }
         .telemetry-cart-panel.active { right: 0; }
-        .cart-node-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--bg-light); align-items: center; }
-        .cart-node-item img { width: 60px; height: 60px; object-fit: contain; background: var(--bg-light); padding: 6px; border: 1px solid var(--border-light); }
+        .cart-node-item { display: flex; gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--premium-bg); align-items: center; }
+        .cart-node-item img { width: 65px; height: 65px; object-fit: contain; background: var(--premium-bg); padding: 8px; border: 1px solid var(--border-refined); border-radius: 4px; }
 
-        /* ICONO DE WHATSAPP FLOTANTE MEJORADO (Ubicado por encima de la barra de cotización) */
+        /* WHATSAPP FLOTANTE SUTIL */
         .whatsapp-floating-action { 
             position: fixed; 
-            bottom: 78px; /* Separación perfecta sobre los 60px de la barra inferior */
-            right: 20px; 
-            background-color: #25D366; 
+            bottom: 85px; 
+            right: 24px; 
+            background-color: #111111; 
             color: #ffffff; 
             width: 52px; 
             height: 52px; 
@@ -230,109 +253,99 @@
             display: flex; 
             justify-content: center; 
             align-items: center; 
-            font-size: 1.6rem; 
+            font-size: 1.4rem; 
             z-index: 2000; 
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25); 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08); 
             text-decoration: none;
-            transition: transform 0.2s ease, background-color 0.2s;
+            transition: transform 0.2s, background-color 0.2s;
         }
         .whatsapp-floating-action:hover { 
-            transform: scale(1.08); 
-            background-color: #20ba56; 
+            transform: translateY(-3px); 
+            background-color: var(--engineering-blue); 
         }
 
-        /* FOOTER INSTITUCIONAL */
-        footer { background: var(--tech-black); color: var(--text-muted); padding: 60px 8% 30px; border-top: 3px solid var(--steel-gray); }
-        .footer-matrix { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; border-bottom: 1px solid var(--steel-gray); padding-bottom: 40px; }
-        .footer-unit h4 { font-size: 0.72rem; margin-bottom: 20px; color: var(--text-pure); }
-        .footer-unit p { font-size: 0.8rem; line-height: 1.7; }
-        .footer-tree list-style: none;
-        .footer-tree li { margin-bottom: 12px; }
-        .footer-tree a { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; cursor: pointer; }
-        .footer-tree a:hover { color: var(--caliper-gold); }
-        .contact-node { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; font-size: 0.8rem; }
-        .contact-node i { color: var(--caliper-gold); }
+        /* FOOTER CORPORATIVO */
+        footer { background: var(--carbon-ink); color: #7f8c8d; padding: 70px 8% 35px; border-top: 1px solid var(--border-refined); }
+        .footer-matrix { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; border-bottom: 1px solid #1a2432; padding-bottom: 50px; }
+        .footer-unit h4 { font-size: 0.72rem; margin-bottom: 24px; color: var(--luxury-white); letter-spacing: 2px; text-transform: uppercase; }
+        .footer-unit p { font-size: 0.85rem; line-height: 1.8; color: #95a5a6; }
+        .footer-tree { list-style: none; }
+        .footer-tree li { margin-bottom: 14px; }
+        .footer-tree a { color: #95a5a6; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; cursor: pointer; }
+        .footer-tree a:hover { color: var(--engineering-blue); }
+        .contact-node { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 0.85rem; color: #95a5a6; }
+        .contact-node i { color: var(--engineering-blue); font-size: 0.9rem; }
         
-        .footer-base { padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .footer-base p { font-size: 0.72rem; }
-        .social-cluster { display: flex; gap: 20px; }
-        .social-cluster a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s; }
-        .social-cluster a:hover { color: var(--text-pure); }
+        .footer-base { padding-top: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-base p { font-size: 0.78rem; color: #5f6c7d; }
+        .social-cluster { display: flex; gap: 24px; }
+        .social-cluster a { color: #5f6c7d; font-size: 1rem; transition: color 0.2s; }
+        .social-cluster a:hover { color: var(--luxury-white); }
 
-        /* REGLAS COMPORTAMIENTO MÓVIL OPTIMIZADO */
+        /* RESPONSIVE DESIGN */
         @media (max-width: 1024px) {
-            .industrial-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+            .industrial-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
         }
         @media (max-width: 768px) {
-            nav { padding: 15px 5%; }
-            .nav-links { display: none; } 
-            .search-wrapper-top { display: none; }
+            nav { padding: 16px 5%; }
+            .nav-links, .search-wrapper-top { display: none; }
             .mobile-search-strip { display: block; }
             
             .industrial-grid { 
                 grid-template-columns: repeat(2, 1fr) !important; 
-                gap: 10px !important; 
-                padding: 15px 3% 30px !important;
+                gap: 12px !important; 
+                padding: 16px 3% 40px !important;
             }
             
-            .automotive-card {
-                height: 100% !important;
-                display: flex !important;
-                flex-direction: column !important;
-            }
-
-            .card-media-zone { aspect-ratio: 1/1 !important; padding: 12px; }
-            .card-body-zone { padding: 10px; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
-            .card-manufacturer { font-size: 0.6rem; margin-bottom: 2px; }
-            .card-body-zone h4 { font-size: 0.78rem; height: 34px; line-height: 1.3; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .card-media-zone { aspect-ratio: 1/1 !important; padding: 14px; }
+            .card-body-zone { padding: 14px; }
+            .card-header-block { margin-bottom: 6px; gap: 6px; }
+            .card-manufacturer { font-size: 0.62rem; letter-spacing: 0.8px; }
+            .sku-indicator { font-size: 0.52rem; padding: 2px 4px; }
+            .card-body-zone h4 { font-size: 0.8rem; height: 34px; line-height: 1.3; margin-bottom: 10px; }
+            .price-tag { font-size: 0.92rem; }
             
-            .card-meta-row { margin-bottom: 10px; padding-top: 6px; }
-            .price-tag { font-size: 0.85rem; }
-            .availability-status { font-size: 0.55rem; padding: 1px 4px; }
-            
-            .sku-indicator { font-size: 0.5rem; padding: 2px 4px; top: 6px; left: 6px; }
-            .spec-tier-badge { font-size: 0.5rem; padding: 2px 4px; top: 6px; right: 6px; }
-            .btn-action-core { padding: 8px 4px; font-size: 0.6rem; letter-spacing: 0.5px; }
-
-            .workspace-detail { flex-direction: column; gap: 30px; }
+            .workspace-detail { flex-direction: column; padding: 30px 5%; gap: 35px; }
             .blueprint-left, .specs-right { width: 100%; }
             .hamburger { display: block; }
             .mobile-engineering-tabs { display: flex; }
-            .footer-matrix { grid-template-columns: 1fr; gap: 35px; }
-            footer { padding-bottom: 90px; }
+            .footer-matrix { grid-template-columns: 1fr; gap: 40px; }
+            footer { padding-bottom: 100px; }
         }
         @media (max-width: 480px) {
-            .industrial-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; padding: 10px 2% 25px !important; }
+            .industrial-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; padding: 12px 2% 35px !important; }
+            .card-body-zone { padding: 10px; }
+            .btn-action-core { padding: 10px 4px; font-size: 0.62rem; letter-spacing: 0.5px; }
         }
     </style>
 </head>
 <body>
 
-    <div id="mobile-drawer" style="position:fixed; top:0; left:-100%; width:100%; height:100vh; z-index:3000; display:flex; transition:left 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
-        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(3px);" onclick="toggleDrawer(false)"></div>
-        <div style="position:relative; width:85%; max-width:300px; height:100%; background:var(--carbon-dark); border-right:2px solid var(--steel-gray); display:flex; flex-direction:column; z-index:10; padding:25px; overflow-y:auto;">
+    <div id="mobile-drawer" style="position:fixed; top:0; left:-100%; width:100%; height:100vh; z-index:3000; display:flex; transition:left 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.2); backdrop-filter:blur(4px);" onclick="toggleDrawer(false)"></div>
+        <div style="position:relative; width:85%; max-width:310px; height:100%; background:var(--luxury-white); border-right:1px solid var(--border-refined); display:flex; flex-direction:column; z-index:10; padding:30px; overflow-y:auto;">
             
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; border-bottom:1px solid var(--steel-gray); padding-bottom:15px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:1px solid var(--border-refined); padding-bottom:20px;">
                 <div class="logo" style="font-size:1rem;">CREACTIVO<span>.</span>NAV</div>
-                <i class="fas fa-times" onclick="toggleDrawer(false)" style="color:var(--text-muted); cursor:pointer; font-size:1.1rem;"></i>
+                <i class="fas fa-times" onclick="toggleDrawer(false)" style="color:var(--text-muted); cursor:pointer; font-size:1.2rem;"></i>
             </div>
             
             <span class="drawer-heading">Líneas de Ingeniería</span>
-            <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:25px;">
                 <div class="filter-cell" id="mb-nav-home" onclick="navigateFromDrawer('home')" style="width:100%; justify-content:flex-start;"><i class="fas fa-sliders-h"></i> Ingeniería OEM</div>
                 <div class="filter-cell" id="mb-nav-new" onclick="navigateFromDrawer('new')" style="width:100%; justify-content:flex-start;"><i class="fas fa-bolt"></i> Performance</div>
                 <div class="filter-cell" id="mb-nav-catalog" onclick="navigateFromDrawer('catalog')" style="width:100%; justify-content:flex-start;"><i class="fas fa-database"></i> Panel Telemetría</div>
             </div>
 
             <span class="drawer-heading">Categorías</span>
-            <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:25px;">
                 <div class="filter-cell active-cell" id="mb-cat-all" onclick="filterCategoryMobile('all')" style="width:100%; justify-content:flex-start;"><i class="fas fa-layer-group"></i> Ver Todo</div>
-                <div class="filter-cell" id="mb-cat-Suspension" onclick="filterCategoryMobile('Suspension')" style="width:100%; justify-content:flex-start;"><i class="fas fa-car-crush"></i> Suspensión</div>
-                <div class="filter-cell" id="mb-cat-Frenos" onclick="filterCategoryMobile('Frenos')" style="width:100%; justify-content:flex-start;"><i class="fas fa-disc"></i> Frenos</div>
+                <div class="filter-cell" id="mb-cat-Suspension" onclick="filterCategoryMobile('Suspension')" style="width:100%; justify-content:flex-start;"><i class="fas fa-car"></i> Suspensión</div>
+                <div class="filter-cell" id="mb-cat-Frenos" onclick="filterCategoryMobile('Frenos')" style="width:100%; justify-content:flex-start;"><i class="fas fa-circle-dot"></i> Frenos</div>
             </div>
 
             <span class="drawer-heading">Fabricantes OEM</span>
-            <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
                 <div class="filter-cell" id="mb-brand-Bilstein" onclick="filterBrandMobile('Bilstein')" style="width:100%; justify-content:flex-start;"><i class="fas fa-industry"></i> Bilstein</div>
                 <div class="filter-cell" id="mb-brand-Brembo" onclick="filterBrandMobile('Brembo')" style="width:100%; justify-content:flex-start;"><i class="fas fa-industry"></i> Brembo</div>
                 <div class="filter-cell" id="mb-brand-Bosch" onclick="filterBrandMobile('Bosch')" style="width:100%; justify-content:flex-start;"><i class="fas fa-industry"></i> Bosch</div>
@@ -358,7 +371,7 @@
         </div>
         
         <div class="cart-trigger" onclick="toggleCart(true)">
-            <i class="fas fa-layer-group"></i>
+            <i class="fas fa-box-open"></i>
             <span class="cart-badge-count" id="global-cart-counter">0</span>
         </div>
     </nav>
@@ -385,7 +398,7 @@
 
     <a href="https://wa.me/59175179990?text=Hola%20Creactivo%2C%20necesito%20asistencia%20técnica%20con%20los%20componentes." 
        target="_blank" class="whatsapp-floating-action">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
     </a>
 
     <div id="view-home" class="view-segment active">
@@ -433,8 +446,8 @@
     <div id="view-catalog" class="view-segment">
         <div class="telemetry-panel">
             <div class="filter-cell active-cell" id="cell-cat-all" onclick="filterCategory('all')"><i class="fas fa-layer-group"></i> Todos</div>
-            <div class="filter-cell" id="cell-cat-Suspension" onclick="filterCategory('Suspension')"><i class="fas fa-car-crush"></i> Suspensión</div>
-            <div class="filter-cell" id="cell-cat-Frenos" onclick="filterCategory('Frenos')"><i class="fas fa-disc"></i> Frenos</div>
+            <div class="filter-cell" id="cell-cat-Suspension" onclick="filterCategory('Suspension')"><i class="fas fa-car"></i> Suspensión</div>
+            <div class="filter-cell" id="cell-cat-Frenos" onclick="filterCategory('Frenos')"><i class="fas fa-circle-dot"></i> Frenos</div>
             <div class="filter-cell" id="cell-brand-Bilstein" onclick="filterBrand('Bilstein')"><i class="fas fa-industry"></i> Bilstein</div>
             <div class="filter-cell" id="cell-brand-Brembo" onclick="filterBrand('Brembo')"><i class="fas fa-industry"></i> Brembo</div>
             <div class="filter-cell" id="cell-brand-Bosch" onclick="filterBrand('Bosch')"><i class="fas fa-industry"></i> Bosch</div>
@@ -461,16 +474,16 @@
 
                 <div id="detail-action-control-row" style="margin-bottom:30px;"></div>
 
-                <div style="display:flex; flex-direction:column; gap:12px;">
-                    <button class="btn-action-core" style="padding:15px; background:var(--steel-gray);" onclick="alert('Compilando especificaciones...')">
-                        <i class="fas fa-file-pdf"></i> Ficha de Homologación PDF
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <button class="btn-action-core" style="padding:16px; background:var(--premium-bg); color: var(--carbon-ink); border: 1px solid var(--border-refined);" onclick="alert('Compilando especificaciones...')">
+                        <i class="fas fa-file-pdf" style="color: #c92a2a; margin-right: 6px;"></i> Ficha de Homologación PDF
                     </button>
 
                     <button class="btn-dispatch-wa" id="detail-direct-wa-trigger">
                         <i class="fab fa-whatsapp"></i>
                         <div style="text-align:left; margin-left: 10px;">
-                            <span class="tech-font" style="font-size:0.55rem; display:block; opacity:0.8;">Verificación obligatoria por Chasis</span>
-                            <span style="font-size:0.85rem; font-weight:600;">Consultar Compatibilidad Automotriz</span>
+                            <span class="tech-font" style="font-size:0.55rem; display:block; opacity:0.8; color: var(--engineering-blue);">Verificación obligatoria por Chasis</span>
+                            <span style="font-size:0.88rem; font-weight:600;">Consultar Compartibilidad Automotriz</span>
                         </div>
                     </button>
                 </div>
@@ -497,7 +510,7 @@
         <div class="footer-matrix">
             <div class="footer-unit">
                 <div class="logo" style="color:#fff; margin-bottom:20px;">CREACTIVO<span>.</span>CORE</div>
-                <p>Distribución avanzada de componentes mecánicos originales y sistemas dinámicos homologados.</p>
+                <p>Distribución avanzada de componentes mecánicos originales y sistemas dinámicos homologados de rendimiento europeo.</p>
             </div>
             <div class="footer-unit">
                 <h4>Divisiones Técnicas</h4>
@@ -524,18 +537,18 @@
     </footer>
 
     <div class="telemetry-cart-panel" id="cart-telemetry-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:1px solid var(--border-light); padding-bottom:15px;">
-            <h3 class="tech-font" style="font-size:0.85rem; color:var(--tech-black);">Orden de Componentes</h3>
-            <i class="fas fa-times" onclick="toggleCart(false)" style="cursor:pointer; color:var(--text-muted);"></i>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; border-bottom:1px solid var(--border-refined); padding-bottom:20px;">
+            <h3 class="tech-font" style="font-size:0.85rem; color:var(--carbon-ink); font-weight: 700;">Orden de Adquisición</h3>
+            <i class="fas fa-times" onclick="toggleCart(false)" style="cursor:pointer; color:var(--text-muted); font-size: 1.1rem;"></i>
         </div>
         <div id="cart-nodes-wrapper" style="flex:1; overflow-y:auto;"></div>
-        <div style="padding-top:20px; border-top:2px solid var(--tech-black)">
-            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-family:'Chakra Petch';">
-                <span style="font-size:0.75rem; color:var(--text-muted);">Inversión de Módulos:</span>
-                <span id="cart-sum-display" style="font-size:1.1rem; font-weight:700; color:var(--tech-black);">Bs. 0.00</span>
+        <div style="padding-top:25px; border-top:1px solid var(--border-refined)">
+            <div style="display:flex; justify-content:space-between; margin-bottom:25px; font-family:'Chakra Petch';">
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight: 600;">INVERSIÓN TOTAL DE MÓDULOS:</span>
+                <span id="cart-sum-display" style="font-size:1.2rem; font-weight:700; color:var(--carbon-ink);">Bs. 0.00</span>
             </div>
-            <button class="btn-action-core" style="padding:15px; display:flex; align-items:center; justify-content:center; gap:10px;" onclick="dispatchWhatsAppOrder()">
-                <i class="fab fa-whatsapp" style="font-size:1.2rem; color:#25D366;"></i> Enviar a Validación Técnica
+            <button class="btn-action-core" style="padding:16px; display:flex; align-items:center; justify-content:center; gap:10px; background: #25D366; color: white;" onclick="dispatchWhatsAppOrder()">
+                <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> Enviar a Validación Técnica
             </button>
         </div>
     </div>
@@ -552,7 +565,7 @@
                     'Tratamiento de Superficie Triple-C: Alta resistencia.'
                 ],
                 specs: { 'Fabricante': 'Bilstein (Alemania)', 'Tipo': 'Mono-Tubo', 'Referencia OEM': '24-178542', 'Eje': 'Delantero' },
-                img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600' 
+                img: 'https://mionicracing.com/wp-content/uploads/2019/06/B4-DEL.jpg' 
             },
             { 
                 id: 2, section: 'frenos', brand: 'Brembo', category: 'Frenos', sku: 'BR-XTRA-VENT', stock: 8, price: 1890.00, badge: 'UV Coated', 
@@ -564,7 +577,7 @@
                     'Fricción Reactiva: Rompe la película de agua.'
                 ],
                 specs: { 'Fabricante': 'Brembo (Italia)', 'Geometría': 'Ventilación Radial', 'Referencia OEM': '09.B356.1X', 'Diámetro': '345 mm' },
-                img: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=600' 
+                img: 'https://cdn.autodoc.de/uploads/360_photos/1656791/preview.jpg' 
             },
             { 
                 id: 3, section: 'frenos', brand: 'Bosch', category: 'Frenos', sku: 'BO-QUIET-CER', stock: 15, price: 540.00, badge: 'Aero-Ceramic', 
@@ -576,7 +589,7 @@
                     'Placa de Respaldo Reforzada: Presión uniforme.'
                 ],
                 specs: { 'Fabricante': 'Robert Bosch', 'Compuesto': 'Matriz Cerámica', 'Referencia OEM': 'BP1423', 'Certificación': 'ECE-R90' },
-                img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600' 
+                img: 'https://www.partsgeek.com/assets/products/fulln/B0WR19LS.jpg' 
             }
         ];
 
@@ -717,18 +730,20 @@
         function compileCardHTML(p) {
             const available = p.stock > 0;
             const stateClass = !available ? 'status-none' : (p.stock <= 3 ? 'status-low' : '');
-            const stateText = !available ? 'Pedido' : (p.stock <= 3 ? `Reserva` : `Ok`);
+            const stateText = !available ? 'Pedido' : (p.stock <= 3 ? `Reserva` : `Disponible`);
 
             return `
                 <div class="automotive-card">
                     <div class="card-media-zone">
-                        <span class="sku-indicator">OEM: ${p.sku}</span>
                         ${p.badge ? `<span class="spec-tier-badge">${p.badge}</span>` : ''}
                         <img src="${p.img}" alt="${p.name}" onclick="showComponentDetail(${p.id})">
                     </div>
                     <div class="card-body-zone">
                         <div>
-                            <div class="card-manufacturer">${p.brand}</div>
+                            <div class="card-header-block">
+                                <div class="card-manufacturer">${p.brand}</div>
+                                <span class="sku-indicator">OEM: ${p.sku}</span>
+                            </div>
                             <h4 onclick="showComponentDetail(${p.id})">${p.name}</h4>
                         </div>
                         <div>
@@ -737,7 +752,7 @@
                                 <span class="availability-status ${stateClass}">${stateText}</span>
                             </div>
                             <button class="btn-action-core ${!available ? 'disabled-state' : ''}" ${!available ? 'disabled' : ''} onclick="commitToCart(${p.id}, 1)">
-                                ${available ? 'Cotizar' : 'Importar'}
+                                ${available ? 'Añadir a Cotización' : 'Importación Bajo Pedido'}
                             </button>
                         </div>
                     </div>
@@ -773,8 +788,8 @@
 
                 if (suspensionBlock.length > 0) {
                     layoutBuffer += `
-                        <div style="grid-column: 1 / -1; margin-bottom: 5px; border-bottom: 1px solid var(--border-light); padding-bottom: 5px;">
-                            <h3 style="font-size: 0.9rem; font-weight:600; color:var(--tech-black);">Sistemas de Suspensión</h3>
+                        <div style="grid-column: 1 / -1; margin-bottom: 10px; border-bottom: 1px solid var(--border-refined); padding-bottom: 10px; margin-top:15px;">
+                            <h3 style="font-size: 0.95rem; font-weight:700; color:var(--carbon-ink); text-transform:uppercase; letter-spacing:1px;">Sistemas de Suspensión</h3>
                         </div>
                         ${suspensionBlock.map(p => compileCardHTML(p)).join('')}
                     `;
@@ -782,8 +797,8 @@
 
                 if (frenosBlock.length > 0) {
                     layoutBuffer += `
-                        <div style="grid-column: 1 / -1; margin-top: 15px; margin-bottom: 5px; border-bottom: 1px solid var(--border-light); padding-bottom: 5px;">
-                            <h3 style="font-size: 0.9rem; font-weight:600; color:var(--tech-black);">Sistemas de Frenado</h3>
+                        <div style="grid-column: 1 / -1; margin-top: 30px; margin-bottom: 10px; border-bottom: 1px solid var(--border-refined); padding-bottom: 10px;">
+                            <h3 style="font-size: 0.95rem; font-weight:700; color:var(--carbon-ink); text-transform:uppercase; letter-spacing:1px;">Sistemas de Frenado</h3>
                         </div>
                         ${frenosBlock.map(p => compileCardHTML(p)).join('')}
                     `;
@@ -792,7 +807,7 @@
                 targetGrid.innerHTML = layoutBuffer;
             } else {
                 targetGrid.innerHTML = records.map(p => compileCardHTML(p)).join('') || 
-                    '<div style="grid-column:1/-1; text-align:center; padding:50px; color:var(--text-muted); font-size:0.85rem;">No se encontraron registros.</div>';
+                    '<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted); font-size:0.85rem;">No se encontraron registros en el sistema.</div>';
             }
         }
 
@@ -850,12 +865,12 @@
                         <div class="cart-node-item">
                             <img src="${matchingProd.img}">
                             <div style="flex:1;">
-                                <h5 style="font-size:0.82rem; font-weight:600; color:var(--tech-black); margin-bottom:4px; line-height:1.3;">${matchingProd.name}</h5>
-                                <span style="font-family:'Chakra Petch'; font-size:0.8rem; color:var(--caliper-gold); font-weight:600;">Bs. ${matchingProd.price.toFixed(2)}</span>
-                                <div class="quantity-controller" style="margin-top:8px; height:26px; max-width:90px;">
-                                    <button class="qty-node-btn" style="font-size:0.75rem;" onclick="alterNodeQty(${matchingProd.id}, -1)">-</button>
-                                    <input type="text" class="qty-node-display" style="font-size:0.8rem;" value="${item.qty}" readonly>
-                                    <button class="qty-node-btn" style="font-size:0.75rem;" onclick="alterNodeQty(${matchingProd.id}, 1)">+</button>
+                                <h5 style="font-size:0.85rem; font-weight:600; color:var(--carbon-ink); margin-bottom:4px; line-height:1.4;">${matchingProd.name}</h5>
+                                <span style="font-family:'Chakra Petch'; font-size:0.85rem; color:var(--engineering-blue); font-weight:700;">Bs. ${matchingProd.price.toFixed(2)}</span>
+                                <div class="quantity-controller" style="margin-top:10px; height:28px; max-width:95px;">
+                                    <button class="qty-node-btn" style="font-size:0.8rem;" onclick="alterNodeQty(${matchingProd.id}, -1)">-</button>
+                                    <input type="text" class="qty-node-display" style="font-size:0.85rem;" value="${item.qty}" readonly>
+                                    <button class="qty-node-btn" style="font-size:0.8rem;" onclick="alterNodeQty(${matchingProd.id}, 1)">+</button>
                                 </div>
                             </div>
                         </div>
@@ -865,7 +880,7 @@
 
             if(countMarker) countMarker.innerText = cumulativeQty;
             if(totalDisplay) totalDisplay.innerText = `Bs. ${cumulativeCost.toFixed(2)}`;
-            if(listWrapper) listWrapper.innerHTML = rawHTML || '<p style="color:var(--text-muted); padding:40px 0; font-size:0.8rem; text-align:center;">Ningún módulo cargado.</p>';
+            if(listWrapper) listWrapper.innerHTML = rawHTML || '<p style="color:var(--text-muted); padding:50px 0; font-size:0.85rem; text-align:center;">Ningún componente seleccionado.</p>';
         }
 
         function showComponentDetail(id) {
@@ -873,7 +888,7 @@
             if(!target) return;
 
             document.getElementById('detail-display-img').src = target.img;
-            document.getElementById('detail-part-sku').innerText = `Ref: ${target.sku}`;
+            document.getElementById('detail-part-sku').innerText = `Ref OEM: ${target.sku}`;
             document.getElementById('detail-brand-seal').innerText = target.brand;
             document.getElementById('detail-component-name').innerText = target.name;
             document.getElementById('detail-component-desc').innerText = target.desc;
@@ -894,8 +909,8 @@
                         <input type="number" class="qty-node-display" id="detail-node-input" value="1" min="1" max="${target.stock}" readonly>
                         <button class="qty-node-btn" onclick="modifyDetailNodeQty(1)">+</button>
                     </div>
-                    <button class="btn-action-core ${!isAvailable ? 'disabled-state' : ''}" ${!isAvailable ? 'disabled' : ''} onclick="executeDetailCommit(${target.id})" style="max-width:240px;">
-                        ${isAvailable ? 'Vincular' : 'Asignar'}
+                    <button class="btn-action-core ${!isAvailable ? 'disabled-state' : ''}" ${!isAvailable ? 'disabled' : ''} onclick="executeDetailCommit(${target.id})" style="max-width:260px;">
+                        ${isAvailable ? 'Vincular a la Orden' : 'Asignar Slot de Importación'}
                     </button>
                 </div>
             `;
