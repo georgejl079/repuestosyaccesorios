@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CREACTIVO | High-Performance Automotive Engineering</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --tech-black: #0b0c0e;      /* Negro Chasis */
+            --carbon-dark: #141619;     /* Gris Fibra de Carbono */
+            --steel-gray: #22252a;      /* Gris Acero Anodizado */
+            --caliper-gold: #bfa17a;    /* Oro Caliper / Alta Temperatura */
+            --text-pure: #ffffff;
+            --text-body: #2c3035;
+            --text-muted: #78828c;
+            --border-tech: #1e2126;
+            --border-light: #e2e6ea;
+            --bg-light: #f6f8fa;        /* Fondo de laboratorio limpio */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-body); background-color: #ffffff; -webkit-font-smoothing: antialiased; }
+
+        /* Estilo Técnico Basado en Chakra Petch */
+        .tech-font, .logo, .sku-indicator, .spec-label, .btn-action-core, .metric, .filter-cell {
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* HEADER ESTRUCTURAL */
+        nav { 
+            background: var(--tech-black); padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--steel-gray); gap: 20px;
+        }
+        .logo { font-size: 1.2rem; color: var(--text-pure); font-weight: 700; cursor: pointer; letter-spacing: 3px; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--caliper-gold); }
+        
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: color 0.2s; position: relative; padding: 5px 0; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-pure); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -18px; left: 0; width: 100%; height: 2px; background: var(--caliper-gold); }
+        
+        .search-wrapper-top { flex: 1; max-width: 320px; position: relative; }
+        .search-wrapper-top input { width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--steel-gray); background: var(--carbon-dark); color: var(--text-pure); font-size: 0.8rem; font-family: 'Inter', sans-serif; transition: all 0.3s; }
+        .search-wrapper-top input:focus { border-color: var(--caliper-gold); background: var(--tech-black); }
+        .search-wrapper-top i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+
+        .cart-trigger { position: relative; cursor: pointer; color: var(--text-pure); font-size: 1.1rem; background: var(--steel-gray); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .cart-trigger:hover { background: var(--caliper-gold); color: var(--tech-black); }
+        .cart-badge-count { position: absolute; top: -4px; right: -4px; background: var(--caliper-gold); color: var(--tech-black); font-size: 0.65rem; font-weight: 700; padding: 1px 5px; font-family: 'Chakra Petch'; }
+
+        .hamburger { display: none; color: var(--text-pure); font-size: 1.2rem; cursor: pointer; }
+
+        /* BARRA DE BÚSQUEDA MÓVIL (RESTAURADA ORIGINAL) */
+        .mobile-search-strip {
+            display: none;
+            background: var(--carbon-dark);
+            padding: 10px 5%;
+            border-bottom: 1px solid var(--steel-gray);
+            position: relative;
+        }
+        .mobile-search-strip i {
+            position: absolute;
+            left: calc(5% + 15px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .mobile-search-strip input {
+            width: 100%;
+            padding: 12px 15px 12px 42px;
+            background: var(--tech-black);
+            border: 1px solid var(--steel-gray);
+            color: var(--text-pure);
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .mobile-search-strip input:focus { border-color: var(--caliper-gold); }
+
+        /* TAB BAR MÓVIL ESTILIZADA */
+        .mobile-engineering-tabs { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--tech-black); border-top: 2px solid var(--steel-gray); display: none; justify-content: space-around; align-items: center; z-index: 1010; }
+        .tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 0.6rem; font-weight: 500; cursor: pointer; width: 100%; height: 100%; gap: 4px; letter-spacing: 0.5px; }
+        .tab-node.active { color: var(--caliper-gold); background: rgba(255,255,255,0.02); }
+        .tab-node i { font-size: 1rem; }
+
+        /* HERO DE ALTO IMPACTO */
+        .hero-banner { 
+            height: 30vh; background: linear-gradient(90deg, rgba(11,12,14,0.9) 30%, rgba(11,12,14,0.3) 100%), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1400') center/cover;
+            display: flex; align-items: center; padding: 0 8%; color: var(--text-pure); border-bottom: 4px solid var(--caliper-gold);
+        }
+        .hero-banner.performance-bg { background: linear-gradient(90deg, rgba(11,12,14,0.9) 30%, rgba(11,12,14,0.3) 100%), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1400') center/cover; }
+        .hero-meta h1 { font-family: 'Chakra Petch', sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; line-height: 1.2; }
+        .hero-meta p { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; font-weight: 300; max-width: 500px; }
+
+        /* SECCIONES DE CONTENIDO */
+        .view-segment { display: none; }
+        .view-segment.active { display: block; }
+        
+        .grid-header { padding: 40px 8% 15px; display: flex; align-items: flex-end; justify-content: space-between; }
+        .grid-title-block { border-left: 3px solid var(--caliper-gold); padding-left: 15px; }
+        .grid-title-block span { font-size: 0.65rem; color: var(--caliper-gold); display: block; margin-bottom: 2px; font-weight: 600; }
+        .grid-title-block h2 { font-size: 1.1rem; font-weight: 600; color: var(--tech-black); letter-spacing: 0.5px; }
+
+        /* ARQUITECTURA DE TARJETAS INDUSTRIALES */
+        .industrial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 15px 8% 50px; }
+        .automotive-card { background: #ffffff; border: 1px solid var(--border-light); display: flex; flex-direction: column; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); height: 100%; }
+        .automotive-card:hover { border-color: var(--tech-black); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        
+        .card-media-zone { background: var(--carbon-dark); aspect-ratio: 16/11; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; border-bottom: 3px solid var(--steel-gray); }
+        .card-media-zone img { max-width: 85%; max-height: 85%; object-fit: contain; transition: transform 0.4s ease; }
+        .automotive-card:hover .card-media-zone img { transform: scale(1.05); }
+        
+        .sku-indicator { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.7); padding: 3px 8px; font-size: 0.55rem; border: 1px solid var(--steel-gray); }
+        .spec-tier-badge { position: absolute; top: 12px; right: 12px; background: var(--caliper-gold); color: var(--tech-black); font-size: 0.55rem; font-weight: 700; padding: 3px 8px; }
+
+        .card-body-zone { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; }
+        .card-manufacturer { font-size: 0.68rem; font-weight: 700; color: var(--caliper-gold); margin-bottom: 6px; }
+        .card-body-zone h4 { font-size: 0.92rem; font-weight: 600; color: var(--tech-black); line-height: 1.4; margin-bottom: 12px; height: 42px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; cursor: pointer; }
+        .card-body-zone h4:hover { color: var(--caliper-gold); }
+        
+        .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-top: 10px; border-top: 1px dashed var(--border-light); }
+        .price-tag { font-size: 1.05rem; font-weight: 700; color: var(--tech-black); font-family: 'Chakra Petch', sans-serif; }
+        .availability-status { font-size: 0.6rem; font-weight: 600; padding: 2px 6px; background: #e8f5e9; color: #2e7d32; }
+        .availability-status.status-low { background: #fff3e0; color: #e65100; }
+        .availability-status.status-none { background: #eceff1; color: #455a64; }
+
+        .btn-action-core { width: 100%; background: var(--tech-black); color: var(--text-pure); padding: 12px; border: none; font-size: 0.68rem; font-weight: 600; cursor: pointer; transition: background 0.2s; text-align: center; }
+        .btn-action-core:hover { background: var(--caliper-gold); color: var(--tech-black); }
+        .btn-action-core.disabled-state { background: #e9ecef !important; color: #adb5bd !important; cursor: not-allowed !important; }
+
+        /* PANEL DE TELEMETRÍA (DISEÑO CARRUSEL ULTRA-FLUIDO EN MÓVIL) */
+        .telemetry-panel { 
+            background: var(--carbon-dark); 
+            padding: 16px 8%; 
+            display: flex; 
+            gap: 12px; 
+            border-bottom: 1px solid var(--steel-gray); 
+            overflow-x: auto; 
+            scrollbar-width: none; 
+            -webkit-overflow-scrolling: touch; 
+        }
+        .telemetry-panel::-webkit-scrollbar { display: none; }
+        
+        .filter-cell { 
+            background: var(--tech-black); 
+            border: 1px solid var(--steel-gray); 
+            padding: 12px 20px; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            font-size: 0.68rem; 
+            font-weight: 500; 
+            white-space: nowrap; 
+            transition: all 0.2s; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            flex-shrink: 0;
+        }
+        .filter-cell i { font-size: 0.8rem; }
+        .filter-cell:hover, .filter-cell.active-cell { border-color: var(--caliper-gold); color: var(--text-pure); background: rgba(255,255,255,0.02); }
+        .filter-cell.active-cell i { color: var(--caliper-gold); }
+
+        .catalog-results-header { padding: 25px 8% 5px; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* DETALLE DE COMPONENTE AVANZADO */
+        .workspace-detail { display: flex; padding: 40px 8%; gap: 50px; background: #ffffff; }
+        .blueprint-left { width: 45%; background: var(--bg-light); border: 1px solid var(--border-light); padding: 40px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .blueprint-left img { max-width: 95%; max-height: 380px; object-fit: contain; }
+        
+        .specs-right { width: 55%; }
+        .specs-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border-light); padding-bottom: 15px; }
+        .part-origin { font-size: 0.75rem; color: var(--text-muted); }
+        .brand-seal { background: var(--tech-black); color: var(--text-pure); padding: 4px 12px; font-size: 0.7rem; font-weight: 600; }
+        
+        .component-title { font-size: 1.5rem; font-weight: 700; color: var(--tech-black); margin-bottom: 15px; line-height: 1.2; }
+        .component-synopsis { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; margin-bottom: 25px; }
+        
+        .interaction-module { display: flex; gap: 15px; align-items: center; margin-bottom: 30px; background: var(--bg-light); padding: 15px; border: 1px solid var(--border-light); }
+        .quantity-controller { display: flex; align-items: center; background: #ffffff; border: 1px solid var(--border-light); height: 44px; }
+        .qty-node-btn { width: 35px; height: 100%; border: none; background: transparent; cursor: pointer; font-size: 1rem; color: var(--tech-black); }
+        .qty-node-btn:hover { background: var(--bg-light); }
+        .qty-node-display { width: 40px; text-align: center; border: none; font-weight: 600; font-size: 0.9rem; color: var(--tech-black); }
+
+        .btn-dispatch-wa { background: #000000; color: #ffffff; border: none; padding: 14px 28px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font-weight: 600; transition: background 0.2s; text-decoration: none; }
+        .btn-dispatch-wa:hover { background: var(--caliper-gold); color: var(--tech-black); }
+
+        /* SISTEMA DE PANELES DATOS TÉCNICOS */
+        .data-matrix { margin-top: 35px; }
+        .matrix-tabs { display: flex; border-bottom: 2px solid var(--border-light); }
+        .matrix-trigger { background: none; border: none; padding: 12px 25px; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); cursor: pointer; position: relative; }
+        .matrix-trigger.active-trigger { color: var(--tech-black); }
+        .matrix-trigger.active-trigger::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: var(--tech-black); }
+        
+        .matrix-pane { padding: 25px 0; display: none; }
+        .matrix-pane.active-pane { display: block; }
+        .matrix-pane ul { padding-left: 20px; color: var(--text-body); font-size: 0.85rem; line-height: 1.7; }
+        .matrix-pane ul li { margin-bottom: 10px; }
+        
+        .technical-spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .technical-spec-table tr { border-bottom: 1px solid var(--bg-light); }
+        .technical-spec-table td { padding: 12px; }
+        .spec-label { font-size: 0.65rem; color: var(--tech-black); font-weight: 600; width: 35%; }
+        .spec-value { color: var(--text-body); }
+
+        /* PANEL DE COTIZACIÓN LATERAL */
+        .telemetry-cart-panel { position: fixed; top: 0; right: -100%; width: 100%; max-width: 380px; height: 100vh; background: #ffffff; z-index: 4000; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 30px; display: flex; flex-direction: column; border-left: 2px solid var(--tech-black); }
+        .telemetry-cart-panel.active { right: 0; }
+        .cart-node-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--bg-light); align-items: center; }
+        .cart-node-item img { width: 60px; height: 60px; object-fit: contain; background: var(--bg-light); padding: 6px; border: 1px solid var(--border-light); }
+
+        /* NOTIFICACIÓN FLOTANTE (VIN) */
+        .vin-floating-support { position: fixed; bottom: 30px; right: 30px; display: flex; align-items: center; gap: 12px; z-index: 2000; }
+        .vin-alert-card { background: var(--tech-black); color: var(--text-pure); font-size: 0.72rem; padding: 10px 16px; border-left: 3px solid var(--caliper-gold); border-radius: 0; max-width: 280px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .vin-action-circle { background-color: var(--caliper-gold); color: var(--tech-black); width: 48px; height: 48px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+        .vin-action-circle:hover { background-color: var(--text-pure); }
+
+        /* FOOTER INSTITUCIONAL */
+        footer { background: var(--tech-black); color: var(--text-muted); padding: 60px 8% 30px; border-top: 3px solid var(--steel-gray); }
+        .footer-matrix { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; border-bottom: 1px solid var(--steel-gray); padding-bottom: 40px; }
+        .footer-unit h4 { font-size: 0.72rem; margin-bottom: 20px; color: var(--text-pure); }
+        .footer-unit p { font-size: 0.8rem; line-height: 1.7; }
+        .footer-tree { list-style: none; }
+        .footer-tree li { margin-bottom: 12px; }
+        .footer-tree a { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; cursor: pointer; }
+        .footer-tree a:hover { color: var(--caliper-gold); }
+        .contact-node { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; font-size: 0.8rem; }
+        .contact-node i { color: var(--caliper-gold); }
+        
+        .footer-base { padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-base p { font-size: 0.72rem; }
+        .social-cluster { display: flex; gap: 20px; }
+        .social-cluster a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s; }
+        .social-cluster a:hover { color: var(--text-pure); }
+
+        /* REGLAS COMPORTAMIENTO MÓVIL OPTIMIZADO */
+        @media (max-width: 1024px) {
+            .industrial-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 15px 5%; }
+            .search-wrapper-top { display: none; }
+            .mobile-search-strip { display: block; }
+            
+            .telemetry-panel { padding: 12px 4%; gap: 10px; } 
+            
+            /* CORRECCIÓN ESTRUCTURAL Y DE ESPACIOS BLANCOS */
+            .industrial-grid { 
+                grid-template-columns: repeat(2, 1fr) !important; 
+                gap: 10px !important; 
+                padding: 15px 3% 30px !important;
+            }
+            
+            /* Alturas controladas y alineación flex interna para que no floten espacios vacíos */
+            .automotive-card {
+                height: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            .card-media-zone { 
+                aspect-ratio: 1/1 !important; /* Proporción cuadrada más compacta en móvil */
+                padding: 12px; 
+            }
+            
+            .card-body-zone { 
+                padding: 10px; 
+                flex: 1 !important; 
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+            
+            .card-manufacturer { font-size: 0.6rem; margin-bottom: 2px; }
+            .card-body-zone h4 { 
+                font-size: 0.78rem; 
+                height: 34px; 
+                line-height: 1.3;
+                margin-bottom: 8px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            
+            .card-meta-row { 
+                margin-bottom: 10px; 
+                padding-top: 6px; 
+            }
+            .price-tag { font-size: 0.85rem; }
+            .availability-status { font-size: 0.55rem; padding: 1px 4px; }
+            
+            .sku-indicator { font-size: 0.5rem; padding: 2px 4px; top: 6px; left: 6px; }
+            .spec-tier-badge { font-size: 0.5rem; padding: 2px 4px; top: 6px; right: 6px; }
+            .btn-action-core { padding: 8px 4px; font-size: 0.6rem; letter-spacing: 0.5px; }
+
+            .workspace-detail { flex-direction: column; gap: 30px; }
+            .blueprint-left, .specs-right { width: 100%; }
+            .hamburger { display: block; }
+            .mobile-engineering-tabs { display: flex; }
+            .footer-matrix { grid-template-columns: 1fr; gap: 35px; }
+            footer { padding-bottom: 90px; }
+        }
+        @media (max-width: 480px) {
+            .industrial-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; padding: 10px 2% 25px !important; }
+            .vin-alert-card { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mobile-drawer" style="position:fixed; top:0; left:-100%; width:100%; height:100vh; z-index:3000; display:flex; transition:left 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.4); backdrop-filter:blur(2px);" onclick="toggleDrawer(false)"></div>
+        <div style="position:relative; width:80%; max-width:280px; height:100%; background:var(--carbon-dark); border-right:2px solid var(--steel-gray); display:flex; flex-direction:column; z-index:10; padding:25px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--steel-gray); padding-bottom:15px;">
+                <h3 class="tech-font" style="color:var(--text-pure); font-size:0.85rem;">Sistemas Chasis</h3>
+                <i class="fas fa-times" onclick="toggleDrawer(false)" style="color:var(--text-muted); cursor:pointer;"></i>
+            </div>
+            
+            <span class="tech-font" style="font-size:0.6rem; color:var(--caliper-gold); margin-bottom:10px; display:block;">Categorías Rápidas</span>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+                <div class="filter-cell active-cell" id="mb-cat-all" onclick="filterCategoryMobile('all')" style="width:100%;">Ver Todo Componentes</div>
+                <div class="filter-cell" id="mb-cat-Suspension" onclick="filterCategoryMobile('Suspension')" style="width:100%;">Suspensión & Dirección</div>
+                <div class="filter-cell" id="mb-cat-Frenos" onclick="filterCategoryMobile('Frenos')" style="width:100%;">Sistemas de Frenado</div>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <i class="fas fa-bars hamburger" onclick="toggleDrawer(true)"></i>
+            <div class="logo" onclick="navigateTo('home')">CREACTIVO<span>.</span>CORE</div>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a id="link-home" class="active" onclick="navigateTo('home')">Ingeniería OEM</a></li>
+            <li><a id="link-new" onclick="navigateTo('new')">Performance</a></li>
+            <li><a id="link-catalog" onclick="navigateTo('catalog')">Panel Telemetría</a></li>
+        </ul>
+
+        <div class="search-wrapper-top">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-pc" placeholder="Ingresar código OEM o componente..." oninput="executeSearch(this.value)">
+        </div>
+        
+        <div class="cart-trigger" onclick="toggleCart(true)">
+            <i class="fas fa-layer-group"></i>
+            <span class="cart-badge-count" id="global-cart-counter">0</span>
+        </div>
+    </nav>
+
+    <div class="mobile-search-strip">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-mobile" placeholder="Buscar código OEM o repuesto..." oninput="executeSearch(this.value)">
+    </div>
+
+    <div class="mobile-engineering-tabs">
+        <div id="tab-home" class="tab-node active" onclick="navigateTo('home')">
+            <i class="fas fa-sliders-h"></i>
+            <span class="tech-font">Líneas</span>
+        </div>
+        <div id="tab-catalog" class="tab-node" onclick="navigateTo('catalog')">
+            <i class="fas fa-database"></i>
+            <span class="tech-font">Catálogo</span>
+        </div>
+        <div id="tab-cart" class="tab-node" onclick="toggleCart(true)">
+            <i class="fas fa-box-open"></i>
+            <span class="tech-font">Cotización</span>
+        </div>
+    </div>
+
+    <div id="view-home" class="view-segment active">
+        <header class="hero-banner">
+            <div class="hero-meta">
+                <h1>SISTEMAS DINÁMICOS DE PRECISIÓN</h1>
+                <p>Estándares europeos y calibración original para chasis de alta gama.</p>
+            </div>
+        </header>
+
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Ejes e Inclinación Lateral</span>
+                <h2>Componentes de Suspensión</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-home-suspension"></section>
+
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Desaceleración y Coeficiente Técnico</span>
+                <h2>Sistemas de Frenado Avanzado</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-home-frenos"></section>
+    </div>
+
+    <div id="view-new" class="view-segment">
+        <header class="hero-banner performance-bg">
+            <div class="hero-meta">
+                <h1>LÍNEA HIGH-PERFORMANCE</h1>
+                <p>Kits mecánicos optimizados para máxima respuesta y tolerancia estructural.</p>
+            </div>
+        </header>
+        
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Nuevos Ingresos Certificados</span>
+                <h2>Módulos de Rendimiento</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-new-performance"></section>
+    </div>
+
+    <div id="view-catalog" class="view-segment">
+        <div class="telemetry-panel">
+            <div class="filter-cell active-cell" id="cell-cat-all" onclick="filterCategory('all')"><i class="fas fa-layer-group"></i> Todos</div>
+            <div class="filter-cell" id="cell-cat-Suspension" onclick="filterCategory('Suspension')"><i class="fas fa-car-crush"></i> Suspensión</div>
+            <div class="filter-cell" id="cell-cat-Frenos" onclick="filterCategory('Frenos')"><i class="fas fa-disc"></i> Frenos</div>
+            <div class="filter-cell" id="cell-brand-Bilstein" onclick="filterBrand('Bilstein')"><i class="fas fa-industry"></i> Bilstein</div>
+            <div class="filter-cell" id="cell-brand-Brembo" onclick="filterBrand('Brembo')"><i class="fas fa-industry"></i> Brembo</div>
+            <div class="filter-cell" id="cell-brand-Bosch" onclick="filterBrand('Bosch')"><i class="fas fa-industry"></i> Bosch</div>
+        </div>
+
+        <div class="catalog-results-header" id="results-count-tracker">Matriz de Datos General</div>
+        <section class="industrial-grid" id="grid-catalog-telemetry"></section>
+    </div>
+
+    <div id="view-detail" class="view-segment">
+        <div class="workspace-detail">
+            <div class="blueprint-left">
+                <img id="detail-display-img" src="">
+            </div>
+            
+            <div class="specs-right">
+                <div class="specs-right-header">
+                    <div class="part-origin" id="detail-part-sku"></div>
+                    <span class="brand-seal" id="detail-brand-seal"></span>
+                </div>
+                
+                <h1 class="component-title" id="detail-component-name"></h1>
+                <p class="component-synopsis" id="detail-component-desc"></p>
+
+                <div id="detail-action-control-row" style="margin-bottom:30px;"></div>
+
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <button class="btn-action-core" style="padding:15px; background:var(--steel-gray);" onclick="alert('Compilando especificaciones...')">
+                        <i class="fas fa-file-pdf"></i> Ficha de Homologación PDF
+                    </button>
+
+                    <button class="btn-dispatch-wa" id="detail-direct-wa-trigger">
+                        <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+                        <div style="text-align:left;">
+                            <span class="tech-font" style="font-size:0.55rem; display:block; opacity:0.8;">Verificación obligatoria por Chasis</span>
+                            <span style="font-size:0.85rem; font-weight:600;">Consultar Compatibilidad Automotriz</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="data-matrix">
+                    <div class="matrix-tabs">
+                        <button class="matrix-trigger active-trigger" id="tab-btn-attributes" onclick="toggleMatrixTab('attributes')">Atributos</button>
+                        <button class="matrix-trigger" id="tab-btn-specs" onclick="toggleMatrixTab('specs')">Especificaciones</button>
+                    </div>
+                    
+                    <div id="matrix-pane-attributes" class="matrix-pane active-pane">
+                        <ul id="detail-bullet-attributes"></ul>
+                    </div>
+                    
+                    <div id="matrix-pane-specs" class="matrix-pane">
+                        <table class="technical-spec-table" id="detail-table-specs"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-matrix">
+            <div class="footer-unit">
+                <div class="logo" style="color:#fff; margin-bottom:20px;">CREACTIVO<span>.</span>CORE</div>
+                <p>Distribución avanzada de componentes mecánicos originales y sistemas dinámicos homologados.</p>
+            </div>
+            <div class="footer-unit">
+                <h4>Divisiones Técnicas</h4>
+                <ul class="footer-tree">
+                    <li><a onclick="navigateTo('home')">Sistemas de Chasis</a></li>
+                    <li><a onclick="navigateTo('new')">Módulos Performance</a></li>
+                    <li><a onclick="navigateTo('catalog')">Telemetría de Stock</a></li>
+                </ul>
+            </div>
+            <div class="footer-unit">
+                <h4>Soporte de Planta</h4>
+                <div class="contact-node"><i class="fas fa-map-marker-alt"></i><span>Yacuiba, Bolivia</span></div>
+                <div class="contact-node"><i class="fas fa-phone-alt"></i><span>+591 75179990</span></div>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>&copy; 2026 CREACTIVO. Todos los derechos reservados.</p>
+            <div class="social-cluster">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/59175179990" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="telemetry-cart-panel" id="cart-telemetry-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:1px solid var(--border-light); padding-bottom:15px;">
+            <h3 class="tech-font" style="font-size:0.85rem; color:var(--tech-black);">Orden de Componentes</h3>
+            <i class="fas fa-times" onclick="toggleCart(false)" style="cursor:pointer; color:var(--text-muted);"></i>
+        </div>
+        <div id="cart-nodes-wrapper" style="flex:1; overflow-y:auto;"></div>
+        <div style="padding-top:20px; border-top:2px solid var(--tech-black)">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-family:'Chakra Petch';">
+                <span style="font-size:0.75rem; color:var(--text-muted);">Inversión de Módulos:</span>
+                <span id="cart-sum-display" style="font-size:1.1rem; font-weight:700; color:var(--tech-black);">Bs. 0.00</span>
+            </div>
+            <button class="btn-action-core" style="padding:15px; display:flex; align-items:center; justify-content:center; gap:10px;" onclick="dispatchWhatsAppOrder()">
+                <i class="fab fa-whatsapp"></i> Enviar a Validación Técnica
+            </button>
+        </div>
+    </div>
+
+    <div class="vin-floating-support">
+        <div class="vin-alert-card">
+            <strong>¿Incertidumbre con el repuesto?</strong> Envíenos el código VIN de su chasis.
+        </div>
+        <a href="https://wa.me/59175179990?text=Hola%20Creactivo%2C%20necesito%20verificar%20la%20compatibilidad%20de%20un%20componente%20usando%20el%20c%C3%B3digo%20VIN%20de%20mi%20veh%C3%ADculo." 
+           target="_blank" class="vin-action-circle">
+            <i class="fas fa-barcode"></i>
+        </a>
+    </div>
+
+    <script>
+        const products = [
+            { 
+                id: 1, section: 'suspension', brand: 'Bilstein', category: 'Suspension', sku: 'BL-B8-SYS', stock: 4, price: 2450.00, badge: 'Mono-Tube',
+                name: 'Amortiguador de Gas Bilstein B8 Performance (Eje Delantero)', 
+                desc: 'Diseñado específicamente para chasis rebajados o deportivos. Entrega una fuerza de amortiguación precisa en milisegundos.', 
+                bullets: [
+                    'Presión de Gas Mono-Tubo: Previene la cavitación del aceite.',
+                    'Calibración Dinámica en Pista: Validado en circuitos alemanes.',
+                    'Tratamiento de Superficie Triple-C: Alta resistencia.'
+                ],
+                specs: { 'Fabricante': 'Bilstein (Alemania)', 'Tipo': 'Mono-Tubo', 'Referencia OEM': '24-178542', 'Eje': 'Delantero' },
+                img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600' 
+            },
+            { 
+                id: 2, section: 'frenos', brand: 'Brembo', category: 'Frenos', sku: 'BR-XTRA-VENT', stock: 8, price: 1890.00, badge: 'UV Coated', 
+                name: 'Discos de Freno Ventilados Brembo Xtra (Par)', 
+                desc: 'Componentes de alta fricción con patrón de perforación computarizado. Garantizan una disipación térmica óptima.', 
+                bullets: [
+                    'Perforaciones Térmicas: Reducen el estrés térmico.',
+                    'Capa Protectora UV: Acabado metálico anticorrosión.',
+                    'Fricción Reactiva: Rompe la película de agua.'
+                ],
+                specs: { 'Fabricante': 'Brembo (Italia)', 'Geometría': 'Ventilación Radial', 'Referencia OEM': '09.B356.1X', 'Diámetro': '345 mm' },
+                img: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=600' 
+            },
+            { 
+                id: 3, section: 'frenos', brand: 'Bosch', category: 'Frenos', sku: 'BO-QUIET-CER', stock: 15, price: 540.00, badge: 'Aero-Ceramic', 
+                name: 'Pastillas de Freno Cerámicas Bosch QuietCast Premium', 
+                desc: 'Compuesto cerámico avanzado formulado bajo estándares aeroespaciales.', 
+                bullets: [
+                    'Fórmula Multicapa Bosch: Elimina chirridos.',
+                    'Bajo Residuo Volátil: Evita la acumulación de polvo.',
+                    'Placa de Respaldo Reforzada: Presión uniforme.'
+                ],
+                specs: { 'Fabricante': 'Robert Bosch', 'Compuesto': 'Matriz Cerámica', 'Referencia OEM': 'BP1423', 'Certificación': 'ECE-R90' },
+                img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600' 
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('creactivo_auto_cart_core')) || [];
+        let activeCategory = 'all';
+        let activeBrand = 'all';
+        let internalSearch = '';
+
+        window.addEventListener('popstate', function () {
+            document.getElementById('mobile-drawer').style.left = '-100%';
+            document.getElementById('cart-telemetry-panel').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view-segment').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.mobile-engineering-tabs .tab-node').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            
+            const linkNode = document.getElementById(`link-${viewId}`);
+            if(linkNode) linkNode.classList.add('active');
+
+            const tabNode = document.getElementById(`tab-${viewId}`);
+            if(tabNode) tabNode.classList.add('active');
+
+            if (internalSearch === '') {
+                document.getElementById('search-pc').value = '';
+                document.getElementById('search-mobile').value = '';
+            }
+            window.scrollTo(0,0);
+        }
+
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('mobile-drawer');
+            if (open) {
+                drawer.style.left = '0';
+                document.body.style.overflow = 'hidden';
+                history.pushState({ drawerActive: true }, "");
+            } else {
+                drawer.style.left = '-100%';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleCart(open) {
+            const panel = document.getElementById('cart-telemetry-panel');
+            if (open) {
+                panel.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                history.pushState({ cartActive: true }, "");
+            } else {
+                panel.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function executeSearch(value) {
+            internalSearch = value.trim().toLowerCase();
+            document.getElementById('search-pc').value = value;
+            document.getElementById('search-mobile').value = value;
+
+            const currentActiveView = document.querySelector('.view-segment.active');
+            if (internalSearch !== '' && currentActiveView && currentActiveView.id !== 'view-catalog') {
+                navigateTo('catalog');
+            }
+            refreshTelemetryMatrix();
+        }
+
+        function filterCategoryMobile(cat) {
+            filterCategory(cat);
+            toggleDrawer(false);
+            navigateTo('catalog');
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.telemetry-panel .filter-cell').forEach(c => {
+                if(c.id.startsWith('cell-cat-')) c.classList.remove('active-cell');
+            });
+            const cell = document.getElementById(`cell-cat-${cat}`);
+            if(cell) cell.classList.add('active-cell');
+            refreshTelemetryMatrix();
+        }
+
+        function filterBrand(brand) {
+            if(activeBrand === brand) {
+                activeBrand = 'all';
+                const cell = document.getElementById(`cell-brand-${brand}`);
+                if(cell) cell.classList.remove('active-cell');
+            } else {
+                document.querySelectorAll('.telemetry-panel .filter-cell').forEach(c => {
+                    if(c.id.startsWith('cell-brand-')) c.classList.remove('active-cell');
+                });
+                activeBrand = brand;
+                const cell = document.getElementById(`cell-brand-${brand}`);
+                if(cell) cell.classList.add('active-cell');
+            }
+            refreshTelemetryMatrix();
+        }
+
+        function buildGrids() {
+            const hSuspension = document.getElementById('grid-home-suspension');
+            const hFrenos = document.getElementById('grid-home-frenos');
+            const pPerformance = document.getElementById('grid-new-performance');
+
+            if(hSuspension) hSuspension.innerHTML = products.filter(p => p.category === 'Suspension').map(p => compileCardHTML(p)).join('');
+            if(hFrenos) hFrenos.innerHTML = products.filter(p => p.category === 'Frenos').map(p => compileCardHTML(p)).join('');
+            if(pPerformance) pPerformance.innerHTML = products.map(p => compileCardHTML(p)).join('');
+            
+            refreshTelemetryMatrix();
+        }
+
+        function compileCardHTML(p) {
+            const available = p.stock > 0;
+            const stateClass = !available ? 'status-none' : (p.stock <= 3 ? 'status-low' : '');
+            const stateText = !available ? 'Pedido' : (p.stock <= 3 ? `Reserva` : `Ok`);
+
+            return `
+                <div class="automotive-card">
+                    <div class="card-media-zone">
+                        <span class="sku-indicator">OEM: ${p.sku}</span>
+                        ${p.badge ? `<span class="spec-tier-badge">${p.badge}</span>` : ''}
+                        <img src="${p.img}" alt="${p.name}" onclick="showComponentDetail(${p.id})">
+                    </div>
+                    <div class="card-body-zone">
+                        <div>
+                            <div class="card-manufacturer">${p.brand}</div>
+                            <h4 onclick="showComponentDetail(${p.id})">${p.name}</h4>
+                        </div>
+                        <div>
+                            <div class="card-meta-row">
+                                <span class="price-tag">Bs. ${p.price.toFixed(2)}</span>
+                                <span class="availability-status ${stateClass}">${stateText}</span>
+                            </div>
+                            <button class="btn-action-core ${!available ? 'disabled-state' : ''}" ${!available ? 'disabled' : ''} onclick="commitToCart(${p.id}, 1)">
+                                ${available ? 'Cotizar' : 'Importar'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function refreshTelemetryMatrix() {
+            const targetGrid = document.getElementById('grid-catalog-telemetry');
+            const counter = document.getElementById('results-count-tracker');
+            if(!targetGrid) return;
+
+            let records = products;
+
+            if(activeCategory !== 'all') records = records.filter(p => p.category === activeCategory);
+            if(activeBrand !== 'all') records = records.filter(p => p.brand === activeBrand);
+            if(internalSearch !== '') {
+                records = records.filter(p => 
+                    p.name.toLowerCase().includes(internalSearch) ||
+                    p.brand.toLowerCase().includes(internalSearch) ||
+                    p.category.toLowerCase().includes(internalSearch) ||
+                    p.sku.toLowerCase().includes(internalSearch)
+                );
+            }
+
+            counter.innerText = internalSearch !== '' ? `Filtrado: "${internalSearch}" (${records.length} u.)` : `Panel: Matriz general de componentes`;
+
+            if (activeCategory === 'all' && activeBrand === 'all' && internalSearch === '') {
+                const suspensionBlock = records.filter(p => p.category === 'Suspension');
+                const frenosBlock = records.filter(p => p.category === 'Frenos');
+
+                let layoutBuffer = '';
+
+                if (suspensionBlock.length > 0) {
+                    layoutBuffer += `
+                        <div style="grid-column: 1 / -1; margin-bottom: 5px; border-bottom: 1px solid var(--border-light); padding-bottom: 5px;">
+                            <h3 style="font-size: 0.9rem; font-weight:600; color:var(--tech-black);">Sistemas de Suspensión</h3>
+                        </div>
+                        ${suspensionBlock.map(p => compileCardHTML(p)).join('')}
+                    `;
+                }
+
+                if (frenosBlock.length > 0) {
+                    layoutBuffer += `
+                        <div style="grid-column: 1 / -1; margin-top: 15px; margin-bottom: 5px; border-bottom: 1px solid var(--border-light); padding-bottom: 5px;">
+                            <h3 style="font-size: 0.9rem; font-weight:600; color:var(--tech-black);">Sistemas de Frenado</h3>
+                        </div>
+                        ${frenosBlock.map(p => compileCardHTML(p)).join('')}
+                    `;
+                }
+
+                targetGrid.innerHTML = layoutBuffer;
+            } else {
+                targetGrid.innerHTML = records.map(p => compileCardHTML(p)).join('') || 
+                    '<div style="grid-column:1/-1; text-align:center; padding:50px; color:var(--text-muted); font-size:0.85rem;">No se encontraron registros.</div>';
+            }
+        }
+
+        function commitToCart(productId, quantity) {
+            const targetProduct = products.find(p => p.id === productId);
+            if(!targetProduct || targetProduct.stock <= 0) return;
+
+            const existingNode = cart.find(item => item.id === productId);
+            if(existingNode) {
+                if(existingNode.qty + quantity <= targetProduct.stock) {
+                    existingNode.qty += quantity;
+                } else {
+                    existingNode.qty = targetProduct.stock;
+                }
+            } else {
+                cart.push({ id: productId, qty: quantity });
+            }
+            synchronizeCartState();
+        }
+
+        function alterNodeQty(productId, delta) {
+            const limit = products.find(p => p.id === productId);
+            const item = cart.find(i => i.id === productId);
+            if(!item || !limit) return;
+
+            item.qty += delta;
+            if(item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            } else if (item.qty > limit.stock) {
+                item.qty = limit.stock;
+            }
+            synchronizeCartState();
+        }
+
+        function synchronizeCartState() {
+            localStorage.setItem('creactivo_auto_cart_core', JSON.stringify(cart));
+            drawCartUI();
+        }
+
+        function drawCartUI() {
+            const countMarker = document.getElementById('global-cart-counter');
+            const listWrapper = document.getElementById('cart-nodes-wrapper');
+            const totalDisplay = document.getElementById('cart-sum-display');
+            
+            let cumulativeQty = 0;
+            let cumulativeCost = 0;
+            let rawHTML = '';
+
+            cart.forEach(item => {
+                const matchingProd = products.find(p => p.id === item.id);
+                if(matchingProd) {
+                    cumulativeQty += item.qty;
+                    cumulativeCost += matchingProd.price * item.qty;
+                    rawHTML += `
+                        <div class="cart-node-item">
+                            <img src="${matchingProd.img}">
+                            <div style="flex:1;">
+                                <h5 style="font-size:0.82rem; font-weight:600; color:var(--tech-black); margin-bottom:4px; line-height:1.3;">${matchingProd.name}</h5>
+                                <span style="font-family:'Chakra Petch'; font-size:0.8rem; color:var(--caliper-gold); font-weight:600;">Bs. ${matchingProd.price.toFixed(2)}</span>
+                                <div class="quantity-controller" style="margin-top:8px; height:26px; max-width:90px;">
+                                    <button class="qty-node-btn" style="font-size:0.75rem;" onclick="alterNodeQty(${matchingProd.id}, -1)">-</button>
+                                    <input type="text" class="qty-node-display" style="font-size:0.8rem;" value="${item.qty}" readonly>
+                                    <button class="qty-node-btn" style="font-size:0.75rem;" onclick="alterNodeQty(${matchingProd.id}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            if(countMarker) countMarker.innerText = cumulativeQty;
+            if(totalDisplay) totalDisplay.innerText = `Bs. ${cumulativeCost.toFixed(2)}`;
+            if(listWrapper) listWrapper.innerHTML = rawHTML || '<p style="color:var(--text-muted); padding:40px 0; font-size:0.8rem; text-align:center;">Ningún módulo cargado.</p>';
+        }
+
+        function showComponentDetail(id) {
+            const target = products.find(p => p.id === id);
+            if(!target) return;
+
+            document.getElementById('detail-display-img').src = target.img;
+            document.getElementById('detail-part-sku').innerText = `Ref: ${target.sku}`;
+            document.getElementById('detail-brand-seal').innerText = target.brand;
+            document.getElementById('detail-component-name').innerText = target.name;
+            document.getElementById('detail-component-desc').innerText = target.desc;
+            
+            document.getElementById('detail-bullet-attributes').innerHTML = target.bullets.map(b => `<li>${b}</li>`).join('');
+            
+            let matrixHtml = '';
+            for(let indicator in target.specs) {
+                matrixHtml += `<tr><td class="spec-label">${indicator}</td><td class="spec-value">${target.specs[indicator]}</td></tr>`;
+            }
+            document.getElementById('detail-table-specs').innerHTML = matrixHtml;
+
+            const isAvailable = target.stock > 0;
+            document.getElementById('detail-action-control-row').innerHTML = `
+                <div class="interaction-module">
+                    <div class="quantity-controller">
+                        <button class="qty-node-btn" onclick="modifyDetailNodeQty(-1)">-</button>
+                        <input type="number" class="qty-node-display" id="detail-node-input" value="1" min="1" max="${target.stock}" readonly>
+                        <button class="qty-node-btn" onclick="modifyDetailNodeQty(1)">+</button>
+                    </div>
+                    <button class="btn-action-core ${!isAvailable ? 'disabled-state' : ''}" ${!isAvailable ? 'disabled' : ''} onclick="executeDetailCommit(${target.id})" style="max-width:240px;">
+                        ${isAvailable ? 'Vincular' : 'Asignar'}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('detail-direct-wa-trigger').onclick = function() {
+                const queryText = encodeURIComponent(`Hola Creactivo, solicito validación técnica para: ${target.name} (Parte: ${target.sku})`);
+                window.open(`https://wa.me/59175179990?text=${queryText}`, '_blank');
+            };
+
+            navigateTo('detail');
+        }
+
+        function modifyDetailNodeQty(delta) {
+            const input = document.getElementById('detail-node-input');
+            if(!input) return;
+            let targetVal = parseInt(input.value) + delta;
+            const topLimit = parseInt(input.getAttribute('max'));
+            if(targetVal >= 1 && targetVal <= topLimit) input.value = targetVal;
+        }
+
+        function executeDetailCommit(id) {
+            const input = document.getElementById('detail-node-input');
+            const requestedQty = input ? parseInt(input.value) : 1;
+            commitToCart(id, requestedQty);
+        }
+
+        function toggleMatrixTab(paneId) {
+            document.querySelectorAll('.matrix-trigger').forEach(t => t.classList.remove('active-trigger'));
+            document.querySelectorAll('.matrix-pane').forEach(p => p.classList.remove('active-pane'));
+            
+            document.getElementById(`tab-btn-${paneId}`).classList.add('active-trigger');
+            document.getElementById(`matrix-pane-${paneId}`).classList.add('active-pane');
+        }
+
+        function dispatchWhatsAppOrder() {
+            if(cart.length === 0) return alert('La lista de cotización se encuentra vacía.');
+            
+            let structuredMessage = "*SOLICITUD DE ADQUISICIÓN - CREACTIVO CORE*\n\n";
+            let aggregatedCost = 0;
+
+            cart.forEach((item, index) => {
+                const prod = products.find(p => p.id === item.id);
+                if(prod) {
+                    const rowCost = prod.price * item.qty;
+                    aggregatedCost += rowCost;
+                    structuredMessage += `${index + 1}. *${prod.name}*\n`;
+                    structuredMessage += `   Volumen: ${item.qty} u. | Ref: ${prod.sku} | Subtotal: Bs. ${rowCost.toFixed(2)}\n\n`;
+                }
+            });
+
+            structuredMessage += `*VALOR ESTIMADO TOTAL: Bs. ${aggregatedCost.toFixed(2)}*\n\n`;
+            structuredMessage += `_Adjunto desglose. Solicito confirmación de compatibilidad mecánica._`;
+
+            const operationalNumber = "59175179990";
+            window.open(`https://wa.me/${operationalNumber}?text=${encodeURIComponent(structuredMessage)}`, '_blank');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            buildGrids();
+            drawCartUI();
+        });
+    </script>
+</body>
+</html>
